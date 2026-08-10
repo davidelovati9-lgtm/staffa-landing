@@ -697,10 +697,11 @@
   }
 
   // ─────────────────────────────────────────────────────────────
-  // RACCOLTA EMAIL — incolla qui l'endpoint Formspree per attivare
-  // il salvataggio reale. Finché resta vuoto, l'iscrizione apre una
-  // mail precompilata verso la casella qui sotto (nessun dato perso).
-  var FORM_ENDPOINT = '';
+  // RACCOLTA EMAIL — le iscrizioni vanno su Formspree. La casella
+  // qui sotto è la rete di sicurezza: entra in gioco solo se l'invio
+  // fallisce (rete assente, quota mensile esaurita), così non si
+  // perde nessuna iscrizione.
+  var FORM_ENDPOINT = 'https://formspree.io/f/xbgrgwql';
   var FALLBACK_MAIL = ['davidelovati9', 'gmail.com'].join('@');
   // ─────────────────────────────────────────────────────────────
 
