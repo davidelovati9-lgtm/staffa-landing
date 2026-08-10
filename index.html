@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EquiConnect — La rete professionale del mondo equestre</title>
-  <meta name="description" content="EquiConnect è il LinkedIn del mondo equestre: collega maneggi e professionisti — groom, istruttori, cavalieri, maniscalchi e veterinari — con recensioni verificate.">
+  <title>Equinet — La rete professionale del mondo equestre</title>
+  <meta name="description" content="Equinet è il LinkedIn del mondo equestre: collega maneggi e professionisti — groom, istruttori, cavalieri, maniscalchi e veterinari — con recensioni verificate.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,9 +46,9 @@
       padding: 16px 24px; max-width: 1120px; margin: 0 auto;
     }
     .logo {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700;
-      color: var(--verde);
+      display: flex; align-items: center; gap: 11px;
+      font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600;
+      color: var(--verde); text-transform: uppercase; letter-spacing: 0.13em;
     }
     .logo svg { width: 32px; height: 32px; }
     .nav-links { display: flex; gap: 32px; align-items: center; font-size: 15px; font-weight: 500; color: var(--testo-soft); }
@@ -238,7 +238,14 @@
       padding: 15px 22px; border-radius: 999px; border: none; outline: none;
       font-size: 15px; font-family: 'Inter', sans-serif; width: 320px; max-width: 100%;
     }
+    .cta-form select {
+      padding: 15px 22px; border-radius: 999px; border: none; outline: none;
+      font: 500 15px 'Inter', sans-serif; color: var(--testo);
+      background: var(--bianco); cursor: pointer;
+    }
     .cta-form .btn { background: var(--verde-scuro); color: var(--bianco); }
+    .cta-form .btn[disabled] { opacity: 0.6; cursor: wait; }
+    .cta-error { margin-top: 14px !important; font-size: 14px; color: #FFD9C0; }
     .cta-note { font-size: 13px; opacity: 0.7; margin-top: 16px !important; }
 
     /* Footer */
@@ -319,6 +326,8 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; }
       .grid-3, .demo-grid { grid-template-columns: 1fr; }
+      .cta-form { flex-direction: column; align-items: stretch; }
+      .cta-form select, .cta-form input, .cta-form .btn { width: 100%; text-align: center; }
       .nav-links { display: none; }
       .card-review { position: static; margin-top: 16px; max-width: none; }
       .rotor { white-space: normal; }
@@ -339,7 +348,7 @@
           <circle cx="22.7" cy="12.8" r="1.15" fill="#C9A56A"/>
           <circle cx="23.9" cy="21.5" r="1.15" fill="#C9A56A"/>
         </svg>
-        EquiConnect
+        Equinet
       </a>
       <div class="nav-links">
         <a href="#professionisti">Professionisti</a>
@@ -356,7 +365,7 @@
       <div>
         <span class="badge">✦ Il LinkedIn del mondo equestre</span>
         <h1>Il tuo maneggio merita <span class="rotor"><span class="word">le persone giuste</span></span>.</h1>
-        <p class="lead">EquiConnect mette in contatto maneggi e professionisti del mondo equestre: groom, istruttori, cavalieri, maniscalchi e molto altro. Con recensioni verificate, per scegliere con fiducia.</p>
+        <p class="lead">Equinet mette in contatto maneggi e professionisti del mondo equestre: groom, istruttori, cavalieri, maniscalchi e molto altro. Con recensioni verificate, per scegliere con fiducia.</p>
         <div class="hero-cta">
           <a href="#iscriviti" class="btn btn-cuoio btn-lg">Registra il tuo maneggio</a>
           <a href="#iscriviti" class="btn btn-ghost btn-lg">Sono un professionista</a>
@@ -405,7 +414,7 @@
   <section id="professionisti">
     <div class="container">
       <div class="section-head">
-        <div class="kicker">Chi trovi su EquiConnect</div>
+        <div class="kicker">Chi trovi su Equinet</div>
         <h2>Tutte le figure di cui un maneggio ha bisogno</h2>
         <p>Dalla gestione quotidiana della scuderia alle competizioni: cerca per ruolo, zona e disponibilità.</p>
       </div>
@@ -511,7 +520,7 @@
     <img class="editorial-img" src="https://images.unsplash.com/photo-1594768816441-1dd241ffaa67?w=1920&q=75&auto=format&fit=crop" alt="" loading="lazy">
     <div class="editorial-inner">
       <p class="editorial-quote">«Dietro ogni grande cavallo c'è una squadra di persone che lavora bene.»</p>
-      <div class="editorial-sub">EquiConnect — Il mestiere, prima di tutto</div>
+      <div class="editorial-sub">Equinet — Il mestiere, prima di tutto</div>
     </div>
   </section>
 
@@ -526,7 +535,7 @@
       <div class="grid-3">
         <div class="rev-card">
           <div class="stars">★★★★★</div>
-          <p class="quote">"Cercavamo un groom per la stagione di gare da mesi. Su EquiConnect in una settimana avevamo tre candidati seri, tutti con recensioni verificabili."</p>
+          <p class="quote">"Cercavamo un groom per la stagione di gare da mesi. Su Equinet in una settimana avevamo tre candidati seri, tutti con recensioni verificabili."</p>
           <div class="rev-who">
             <div class="avatar" style="background:#26231E;">MR</div>
             <div><strong>Marco Rossi</strong><span>Titolare, Centro Ippico San Giorgio</span></div>
@@ -534,7 +543,7 @@
         </div>
         <div class="rev-card">
           <div class="stars">★★★★★</div>
-          <p class="quote">"Da istruttrice freelance, il profilo EquiConnect è diventato il mio biglietto da visita. Le recensioni dei maneggi valgono più di qualsiasi curriculum."</p>
+          <p class="quote">"Da istruttrice freelance, il profilo Equinet è diventato il mio biglietto da visita. Le recensioni dei maneggi valgono più di qualsiasi curriculum."</p>
           <div class="rev-who">
             <div class="avatar" style="background:#9E7647;">EF</div>
             <div><strong>Elena Ferri</strong><span>Istruttrice FISE 2° livello</span></div>
@@ -559,7 +568,12 @@
         <h2>Entra nella rete equestre italiana</h2>
         <p>Lascia la tua email: ti avviseremo al lancio e avrai 6 mesi di funzionalità premium gratis come membro fondatore.</p>
         <form class="cta-form">
-          <input type="email" placeholder="La tua email" required>
+          <select name="tipo" aria-label="Sei un maneggio o un professionista?" required>
+            <option value="">Sono...</option>
+            <option value="maneggio">Un maneggio</option>
+            <option value="professionista">Un professionista</option>
+          </select>
+          <input type="email" name="email" placeholder="La tua email" required>
           <button type="submit" class="btn btn-lg">Avvisami al lancio</button>
         </form>
         <p class="cta-note">Gratis per sempre per i professionisti. Nessuno spam, promesso.</p>
@@ -578,14 +592,14 @@
           <circle cx="22.7" cy="12.8" r="1.15" fill="#C9A56A"/>
           <circle cx="23.9" cy="21.5" r="1.15" fill="#C9A56A"/>
         </svg>
-        EquiConnect
+        Equinet
       </a>
       <div class="footer-links">
         <a href="#professionisti">Professionisti</a>
         <a href="#come-funziona">Come funziona</a>
         <a href="#iscriviti">Contatti</a>
       </div>
-      <p>© 2026 EquiConnect · La rete professionale del mondo equestre</p>
+      <p>© 2026 Equinet · La rete professionale del mondo equestre</p>
     </div>
   </footer>
 
@@ -682,27 +696,84 @@
     hero.addEventListener('mouseleave', function () { heroVisual.style.transform = ''; });
   }
 
-  // Form: messaggio di conferma + coriandoli equestri
+  // ─────────────────────────────────────────────────────────────
+  // RACCOLTA EMAIL — incolla qui l'endpoint Formspree per attivare
+  // il salvataggio reale. Finché resta vuoto, l'iscrizione apre una
+  // mail precompilata verso la casella qui sotto (nessun dato perso).
+  var FORM_ENDPOINT = '';
+  var FALLBACK_MAIL = ['davidelovati9', 'gmail.com'].join('@');
+  // ─────────────────────────────────────────────────────────────
+
   var form = document.querySelector('.cta-form');
   if (form) {
+    var submitBtn = form.querySelector('button');
+
+    function celebra(box) {
+      if (!box || reduced) return;
+      var emojis = ['🐴', '✨', '🥕', '⭐', '🐎'];
+      for (var i = 0; i < 22; i++) {
+        var c = document.createElement('span');
+        c.className = 'confetto';
+        c.textContent = emojis[i % emojis.length];
+        c.style.setProperty('--dx', (Math.random() * 520 - 260).toFixed(0) + 'px');
+        c.style.setProperty('--dy', (-80 - Math.random() * 260).toFixed(0) + 'px');
+        c.style.setProperty('--rot', (Math.random() * 520 - 260).toFixed(0) + 'deg');
+        c.style.setProperty('--dur', (1 + Math.random() * 0.9).toFixed(2) + 's');
+        box.appendChild(c);
+        setTimeout(function (el) { el.remove(); }.bind(null, c), 2200);
+      }
+    }
+
+    function conferma(box) {
+      celebra(box);
+      form.innerHTML = '<p style="font-size:17px;font-weight:600;">🐴 Grazie! Ti scriveremo presto.</p>';
+    }
+
+    function apriMail(email, tipo) {
+      var oggetto = 'Iscrizione Equinet — ' + (tipo || 'non specificato');
+      var corpo = 'Email: ' + email + '\nTipo: ' + (tipo || 'non specificato');
+      window.location.href = 'mailto:' + FALLBACK_MAIL +
+        '?subject=' + encodeURIComponent(oggetto) +
+        '&body=' + encodeURIComponent(corpo);
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var box = form.closest('.cta-final');
-      if (box && !reduced) {
-        var emojis = ['🐴', '✨', '🥕', '⭐', '🐎'];
-        for (var i = 0; i < 22; i++) {
-          var c = document.createElement('span');
-          c.className = 'confetto';
-          c.textContent = emojis[i % emojis.length];
-          c.style.setProperty('--dx', (Math.random() * 520 - 260).toFixed(0) + 'px');
-          c.style.setProperty('--dy', (-80 - Math.random() * 260).toFixed(0) + 'px');
-          c.style.setProperty('--rot', (Math.random() * 520 - 260).toFixed(0) + 'deg');
-          c.style.setProperty('--dur', (1 + Math.random() * 0.9).toFixed(2) + 's');
-          box.appendChild(c);
-          setTimeout(function (el) { el.remove(); }.bind(null, c), 2200);
-        }
+      var email = form.querySelector('input[name="email"]').value.trim();
+      var tipo = form.querySelector('select[name="tipo"]').value;
+      if (!email) return;
+
+      // Nessun endpoint configurato: apri una mail precompilata.
+      if (!FORM_ENDPOINT) {
+        apriMail(email, tipo);
+        conferma(box);
+        return;
       }
-      form.innerHTML = '<p style="font-size:17px;font-weight:600;">🐴 Grazie! Ti scriveremo presto.</p>';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Invio…';
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, tipo: tipo })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        conferma(box);
+      }).catch(function () {
+        // L'invio è fallito: non perdiamo l'iscrizione, apriamo la mail.
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Avvisami al lancio';
+        var err = box.querySelector('.cta-error');
+        if (!err) {
+          err = document.createElement('p');
+          err.className = 'cta-note cta-error';
+          box.appendChild(err);
+        }
+        err.textContent = 'Invio non riuscito — apriamo la tua app di posta per completare.';
+        apriMail(email, tipo);
+      });
     });
   }
 
