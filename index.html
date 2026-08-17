@@ -233,16 +233,17 @@
     .cta-final > * { position: relative; }
     .cta-final h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; margin-bottom: 16px; }
     .cta-final p { font-size: 17px; opacity: 0.85; max-width: 520px; margin: 0 auto 32px; }
-    .cta-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .cta-form input {
-      padding: 15px 22px; border-radius: 999px; border: none; outline: none;
-      font-size: 15px; font-family: 'Inter', sans-serif; width: 320px; max-width: 100%;
+    .cta-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      max-width: 560px; margin: 0 auto;
     }
-    .cta-form select {
+    .cta-form select, .cta-form input[name="email"], .cta-form .btn { grid-column: 1 / -1; }
+    .cta-form input, .cta-form select {
       padding: 15px 22px; border-radius: 999px; border: none; outline: none;
-      font: 500 15px 'Inter', sans-serif; color: var(--testo);
-      background: var(--bianco); cursor: pointer;
+      font-size: 15px; font-family: 'Inter', sans-serif; width: 100%;
+      color: var(--testo); background: var(--bianco);
     }
+    .cta-form select { font-weight: 500; cursor: pointer; }
     .cta-form .btn { background: var(--verde-scuro); color: var(--bianco); }
     .cta-form .btn[disabled] { opacity: 0.6; cursor: wait; }
     .cta-error { margin-top: 14px !important; font-size: 14px; color: #FFD9C0; }
@@ -326,8 +327,8 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 48px; }
       .grid-3, .demo-grid { grid-template-columns: 1fr; }
-      .cta-form { flex-direction: column; align-items: stretch; }
-      .cta-form select, .cta-form input, .cta-form .btn { width: 100%; text-align: center; }
+      .cta-form { grid-template-columns: 1fr; }
+      .cta-form input, .cta-form .btn { grid-column: 1 / -1; text-align: center; }
       .nav-links { display: none; }
       .card-review { position: static; margin-top: 16px; max-width: none; }
       .rotor { white-space: normal; }
@@ -566,17 +567,20 @@
     <div class="container">
       <div class="cta-final">
         <h2>Entra nella rete equestre italiana</h2>
-        <p>Lascia la tua email: ti avviseremo al lancio e avrai 6 mesi di funzionalità premium gratis come membro fondatore.</p>
+        <p>Lascia i tuoi dati: ti avviseremo al lancio e avrai 6 mesi di funzionalità premium come membro fondatore.</p>
         <form class="cta-form">
-          <select name="tipo" aria-label="Sei un maneggio o un professionista?" required>
+          <select name="tipo" aria-label="Sei un proprietario, un maneggio o un professionista?" required>
             <option value="">Sono...</option>
+            <option value="proprietario">Un proprietario</option>
             <option value="maneggio">Un maneggio</option>
             <option value="professionista">Un professionista</option>
           </select>
-          <input type="email" name="email" placeholder="La tua email" required>
+          <input type="text" name="nome" placeholder="Nome" autocomplete="given-name" required>
+          <input type="text" name="cognome" placeholder="Cognome" autocomplete="family-name" required>
+          <input type="email" name="email" placeholder="La tua email" autocomplete="email" required>
           <button type="submit" class="btn btn-lg">Avvisami al lancio</button>
         </form>
-        <p class="cta-note">Gratis per sempre per i professionisti. Nessuno spam, promesso.</p>
+        <p class="cta-note">Nessuno spam, promesso.</p>
       </div>
     </div>
   </section>
@@ -703,6 +707,10 @@
   // perde nessuna iscrizione.
   var FORM_ENDPOINT = 'https://formspree.io/f/xbgrgwql';
   var FALLBACK_MAIL = ['davidelovati9', 'gmail.com'].join('@');
+  // Mail di conferma automatica all'iscritto: richiede il piano
+  // Professional di Formspree (Workflow → Add New → Auto Response).
+  // Appena è attiva metti true e il messaggio finale lo annuncia.
+  var CONFERMA_VIA_MAIL = false;
   // ─────────────────────────────────────────────────────────────
 
   var form = document.querySelector('.cta-form');
@@ -725,14 +733,19 @@
       }
     }
 
-    function conferma(box) {
+    function conferma(box, nome) {
       celebra(box);
-      form.innerHTML = '<p style="font-size:17px;font-weight:600;">🐴 Grazie! Ti scriveremo presto.</p>';
+      form.innerHTML = '<p style="font-size:17px;font-weight:600;">🐴 Grazie' +
+        (nome ? ' ' + nome : '') + '! ' +
+        (CONFERMA_VIA_MAIL ? 'Ti abbiamo mandato una mail di conferma.' : 'Ti scriveremo presto.') +
+        '</p>';
     }
 
-    function apriMail(email, tipo) {
-      var oggetto = 'Iscrizione Equinet — ' + (tipo || 'non specificato');
-      var corpo = 'Email: ' + email + '\nTipo: ' + (tipo || 'non specificato');
+    function apriMail(d) {
+      var oggetto = 'Iscrizione Equinet — ' + (d.tipo || 'non specificato');
+      var corpo = 'Nome: ' + d.nome + ' ' + d.cognome +
+        '\nEmail: ' + d.email +
+        '\nTipo: ' + (d.tipo || 'non specificato');
       window.location.href = 'mailto:' + FALLBACK_MAIL +
         '?subject=' + encodeURIComponent(oggetto) +
         '&body=' + encodeURIComponent(corpo);
@@ -741,14 +754,18 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var box = form.closest('.cta-final');
-      var email = form.querySelector('input[name="email"]').value.trim();
-      var tipo = form.querySelector('select[name="tipo"]').value;
-      if (!email) return;
+      var d = {
+        nome: form.querySelector('input[name="nome"]').value.trim(),
+        cognome: form.querySelector('input[name="cognome"]').value.trim(),
+        email: form.querySelector('input[name="email"]').value.trim(),
+        tipo: form.querySelector('select[name="tipo"]').value
+      };
+      if (!d.email || !d.nome || !d.cognome || !d.tipo) return;
 
       // Nessun endpoint configurato: apri una mail precompilata.
       if (!FORM_ENDPOINT) {
-        apriMail(email, tipo);
-        conferma(box);
+        apriMail(d);
+        conferma(box, d.nome);
         return;
       }
 
@@ -758,10 +775,19 @@
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, tipo: tipo })
+        body: JSON.stringify({
+          nome: d.nome,
+          cognome: d.cognome,
+          email: d.email,
+          tipo: d.tipo,
+          // Formspree usa _replyto come destinatario della risposta
+          // automatica di conferma (da attivare nella dashboard).
+          _replyto: d.email,
+          _subject: 'Nuova iscrizione Equinet — ' + d.nome + ' ' + d.cognome + ' (' + d.tipo + ')'
+        })
       }).then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        conferma(box);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        conferma(box, d.nome);
       }).catch(function () {
         // L'invio è fallito: non perdiamo l'iscrizione, apriamo la mail.
         submitBtn.disabled = false;
@@ -773,7 +799,7 @@
           box.appendChild(err);
         }
         err.textContent = 'Invio non riuscito — apriamo la tua app di posta per completare.';
-        apriMail(email, tipo);
+        apriMail(d);
       });
     });
   }
